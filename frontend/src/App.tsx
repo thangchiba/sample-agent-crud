@@ -3,6 +3,7 @@ import type { Product, ProductCreate } from './types/product';
 import { productApi } from './services/api';
 import { ProductList } from './components/ProductList';
 import { ProductForm } from './components/ProductForm';
+import { ChatPanel } from './components/ChatPanel';
 
 function App() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -10,6 +11,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [showChat, setShowChat] = useState(false);
 
   const fetchProducts = async () => {
     try {
@@ -159,6 +161,25 @@ function App() {
           onCancel={handleCloseForm}
         />
       )}
+
+      {/* Chat Toggle Button */}
+      {!showChat && (
+        <button
+          onClick={() => setShowChat(true)}
+          className="fixed right-4 bottom-4 w-14 h-14 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-full shadow-lg shadow-indigo-200 hover:shadow-indigo-300 hover:from-indigo-600 hover:to-purple-600 transform hover:scale-105 transition-all duration-200 flex items-center justify-center z-40"
+        >
+          <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+          </svg>
+        </button>
+      )}
+
+      {/* Chat Panel */}
+      <ChatPanel
+        isOpen={showChat}
+        onClose={() => setShowChat(false)}
+        onCommandExecuted={fetchProducts}
+      />
     </div>
   );
 }
